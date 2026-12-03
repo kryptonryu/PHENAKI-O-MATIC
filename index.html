@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18151f">
+  <meta name="description" content="실물 원판을 촬영하고 카메라 화면에서 움직이는 그림을 감상하세요.">
+  <title>PHENAKI 'O Matic Lite</title>
+  <link rel="stylesheet" href="./styles.css?lite=1">
+  <link rel="manifest" href="./manifest.webmanifest?lite=1">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+  <main class="app" data-state="idle">
+    <header>
+      <h1><img src="./icon-192.png" alt="" width="30" height="30"> <span>PHENAKI 'O Matic <small>Lite</small></span></h1>
+      <a class="template" href="./phenaki-template.pdf" download="페나키스토스코프-원판-도안.pdf">원판 도안</a>
+    </header>
+    <section id="stage" class="stage" aria-label="카메라와 애니메이션">
+      <canvas id="screen" width="640" height="800"></canvas>
+      <video id="camera" class="camera" autoplay playsinline muted aria-hidden="true"></video>
+      <div id="guide" class="guide" aria-hidden="true"><i></i></div>
+      <div id="loading" class="loading" hidden><img src="./icon-192.png" alt="" width="48" height="48"><span>애니메이션 준비 중</span></div>
+      <div id="recording" class="recording" hidden aria-live="off"><i></i><span>녹화 중</span><time id="timer">00:00</time></div>
+    </section>
+    <p id="status" role="status">카메라를 켜고 원판을 원형 틀에 맞춰 주세요.</p>
+    <div id="captureControls" class="controls">
+      <button id="enable" class="primary" type="button">카메라 켜기</button>
+      <button id="anima" class="primary anima" type="button" hidden>ANIMA!</button>
+    </div>
+    <div id="viewControls" class="view-controls" hidden>
+      <div class="row">
+        <div class="segments" role="group" aria-label="감상 모드">
+          <button id="live" type="button" aria-pressed="true">원판</button>
+          <button id="single" type="button" aria-pressed="false">싱글</button>
+        </div>
+        <button id="record" class="record" type="button"><span aria-hidden="true"></span><b>화면 녹화</b></button>
+      </div>
+      <button id="reanima" class="primary anima" type="button">RE:ANIMA!</button>
+    </div>
+    <a id="save" class="save" download="PHENAKI-Lite.mp4" hidden>MP4 저장</a>
+    <p id="recordMessage" class="record-message" role="status"></p>
+  </main>
+  <script type="module" src="./app.mjs?lite=2"></script>
+</body>
+</html>
